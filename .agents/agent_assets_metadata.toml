@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "u1SdURKJtc1WTsDbWq-Q4"
+uri = "file://artifacts/haircore/public/hero.png"
+type = "image"
+title = "Salon interior vintage warm"
+
+[[generated]]
+id = "sHxgbmVl-zh8NZLWh3Vic"
+uri = "file://artifacts/haircore/public/about.png"
+type = "image"
+title = "Curly hair texture closeup"

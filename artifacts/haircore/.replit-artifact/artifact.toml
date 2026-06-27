@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "HaircOre"
+version = "1.0.0"
+id = "artifacts/haircore"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22572
+
+[services.development]
+run = "pnpm --filter @workspace/haircore run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/haircore", "run", "build" ]
+publicDir = "artifacts/haircore/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22572"
+BASE_PATH = "/"
