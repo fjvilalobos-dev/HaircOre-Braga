@@ -450,6 +450,54 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Map Section */}
+      <section className="bg-muted border-t border-border">
+        <div className="container mx-auto px-6 py-16 max-w-5xl">
+          <motion.div
+            className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div>
+              <p className="text-xs uppercase tracking-widest text-foreground/40 mb-1">Como chegar</p>
+              <h3 className="font-serif text-2xl text-foreground">
+                Largo de São João do Souto 14/15, <span className="italic text-primary">Braga</span>
+              </h3>
+            </div>
+            <a
+              href="https://maps.google.com/?q=Largo+de+Sao+Joao+do+Souto+14,+Braga,+Portugal"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs uppercase tracking-widest font-medium text-primary hover:underline underline-offset-4 transition-all shrink-0"
+              data-testid="link-open-maps"
+            >
+              Abrir no Google Maps →
+            </a>
+          </motion.div>
+
+          <motion.div
+            className="w-full overflow-hidden border border-border shadow-sm"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <iframe
+              title="Localização HaircOre"
+              src="https://maps.google.com/maps?q=Largo+de+Sao+Joao+do+Souto+14,+Braga,+Portugal&output=embed&z=17"
+              width="100%"
+              height="400"
+              style={{ border: 0, display: "block" }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              data-testid="map-embed"
+            />
+          </motion.div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-foreground text-background py-12 border-t border-foreground/10">
         <div className="container mx-auto px-6 flex flex-col items-center justify-center">
