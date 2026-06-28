@@ -1,9 +1,45 @@
-import React from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Phone, Star, Scissors, Heart, Sparkles, Droplet, ArrowRight, BookOpen, Clock } from "lucide-react";
+import { MapPin, Phone, Star, Scissors, Heart, Sparkles, Droplet, ArrowRight, BookOpen, Clock, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const SERVICES = [
+  "Corte & Styling",
+  "Coloração",
+  "Tratamentos Capilares",
+  "Lavagem & Modelação",
+  "Consultoria Capilar",
+];
 
 const Home = () => {
+  const [nome, setNome] = useState("");
+  const [servico, setServico] = useState("");
+  const [horario, setHorario] = useState("");
+  const [mensagem, setMensagem] = useState("");
+  const [enviado, setEnviado] = useState(false);
+
+  const handleSubmit = (e: { preventDefault: () => void }) => {
+    e.preventDefault();
+    if (!nome || !servico) return;
+    const texto = [
+      `Olá! Gostaria de marcar uma sessão na HaircOre.`,
+      `Nome: ${nome}`,
+      `Serviço: ${servico}`,
+      horario ? `Horário preferido: ${horario}` : null,
+      mensagem ? `Mensagem: ${mensagem}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const url = `https://wa.me/351932342673?text=${encodeURIComponent(texto)}`;
+    window.open(url, "_blank");
+    setEnviado(true);
+    setTimeout(() => setEnviado(false), 4000);
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { 
@@ -248,71 +284,168 @@ const Home = () => {
 
       {/* Contact Section */}
       <section id="contacto" className="py-24 md:py-32 bg-background border-t border-border">
-        <div className="container mx-auto px-6 max-w-4xl">
-          <div className="bg-card p-10 md:p-16 border border-border shadow-sm">
-            <motion.div 
-              className="text-center mb-12"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+        <div className="container mx-auto px-6 max-w-5xl">
+          <motion.div
+            className="text-center mb-14"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-4">
+              Marca a tua <span className="italic text-primary">sessão</span>
+            </h2>
+            <p className="text-foreground/60 font-light max-w-md mx-auto leading-relaxed">
+              As sessões são individuais e por marcação prévia — para garantir que tens a atenção total que mereces.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border border-border shadow-sm">
+            {/* Info panel */}
+            <motion.div
+              className="md:col-span-2 bg-foreground text-background p-10 flex flex-col justify-between gap-10"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-6">Marca a tua <span className="italic text-primary">sessao</span></h2>
-              <p className="text-foreground/70 font-light max-w-lg mx-auto leading-relaxed">
-                As sessoes sao individuais e por marcacao previa - para garantir que tens a atencao total que mereces.
+              <div>
+                <div className="font-serif text-2xl mb-8">
+                  Hairc<span className="text-primary italic">O</span>re
+                </div>
+                <div className="space-y-8">
+                  <div className="flex items-start gap-4">
+                    <Phone className="h-4 w-4 text-primary mt-1 shrink-0" />
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-background/40 mb-1">Telefone</p>
+                      <a
+                        href="tel:+351932342673"
+                        className="text-background/90 font-light hover:text-primary transition-colors"
+                        data-testid="contact-phone-link"
+                      >
+                        +351 932 342 673
+                      </a>
+                      <p className="text-xs text-background/40 mt-1">Chamada ou mensagem</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <MapPin className="h-4 w-4 text-primary mt-1 shrink-0" />
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-background/40 mb-1">Morada</p>
+                      <p className="text-background/90 font-light">
+                        Largo de São João do Souto 14/15<br />Braga, Portugal
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <Clock className="h-4 w-4 text-primary mt-1 shrink-0" />
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-background/40 mb-1">Horário</p>
+                      <p className="text-background/90 font-light">Segunda a Sábado</p>
+                      <p className="text-primary text-sm mt-1">Mediante marcação</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p className="text-background/30 text-xs font-light leading-relaxed">
+                Contacta-nos por chamada ou mensagem para agendar.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <motion.div 
-                className="space-y-8"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <div className="flex items-start gap-4">
-                  <Phone className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-medium text-foreground uppercase tracking-widest text-sm mb-1">Contacto</h4>
-                    <p className="text-foreground/70 font-light">+351 932 342 673</p>
-                    <p className="text-xs text-foreground/50 mt-1 uppercase tracking-widest">Chamada ou mensagem</p>
-                  </div>
+            {/* Form panel */}
+            <motion.div
+              className="md:col-span-3 bg-card p-10"
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <h3 className="font-serif text-2xl text-foreground mb-2">Envia uma mensagem</h3>
+              <p className="text-foreground/50 text-sm font-light mb-8">
+                Preenche o formulário e abriremos o WhatsApp com a tua mensagem pronta a enviar.
+              </p>
+
+              <form onSubmit={handleSubmit} className="space-y-6" data-testid="booking-form">
+                <div className="space-y-1.5">
+                  <Label htmlFor="nome" className="text-xs uppercase tracking-widest text-foreground/60">
+                    O teu nome *
+                  </Label>
+                  <Input
+                    id="nome"
+                    value={nome}
+                    onChange={(e) => setNome(e.target.value)}
+                    placeholder="Como te chamas?"
+                    required
+                    className="rounded-none border-border focus:border-primary h-12 bg-background"
+                    data-testid="input-nome"
+                  />
                 </div>
-                <div className="flex items-start gap-4">
-                  <MapPin className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-medium text-foreground uppercase tracking-widest text-sm mb-1">Localizacao</h4>
-                    <p className="text-foreground/70 font-light">Largo de Sao Joao do Souto 14/15<br/>Braga, Portugal</p>
-                  </div>
-                </div>
-              </motion.div>
-              
-              <motion.div 
-                className="space-y-8"
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <div className="flex items-start gap-4">
-                  <Clock className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-medium text-foreground uppercase tracking-widest text-sm mb-1">Horario</h4>
-                    <p className="text-foreground/70 font-light">Segunda a Sabado</p>
-                    <p className="text-primary text-sm font-medium mt-1">Mediante marcacao</p>
-                  </div>
-                </div>
-                
-                <div className="pt-4">
-                  <a href="tel:+351932342673" className="block w-full">
-                    <Button 
-                      className="w-full rounded-none bg-foreground text-background hover:bg-primary h-14 uppercase tracking-widest text-sm transition-all duration-300"
-                      data-testid="contact-call-button"
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="servico" className="text-xs uppercase tracking-widest text-foreground/60">
+                    Serviço pretendido *
+                  </Label>
+                  <Select value={servico} onValueChange={setServico} required>
+                    <SelectTrigger
+                      id="servico"
+                      className="rounded-none border-border h-12 bg-background"
+                      data-testid="select-servico"
                     >
-                      Ligar Agora
-                    </Button>
-                  </a>
+                      <SelectValue placeholder="Escolhe um serviço" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SERVICES.map((s) => (
+                        <SelectItem key={s} value={s}>
+                          {s}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
-              </motion.div>
-            </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="horario" className="text-xs uppercase tracking-widest text-foreground/60">
+                    Dia / horário preferido
+                  </Label>
+                  <Input
+                    id="horario"
+                    value={horario}
+                    onChange={(e) => setHorario(e.target.value)}
+                    placeholder="Ex: terças à tarde, fin de semana…"
+                    className="rounded-none border-border focus:border-primary h-12 bg-background"
+                    data-testid="input-horario"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="mensagem" className="text-xs uppercase tracking-widest text-foreground/60">
+                    Mensagem adicional
+                  </Label>
+                  <Textarea
+                    id="mensagem"
+                    value={mensagem}
+                    onChange={(e) => setMensagem(e.target.value)}
+                    placeholder="Conta-nos mais sobre o teu cabelo ou as tuas expectativas…"
+                    rows={3}
+                    className="rounded-none border-border focus:border-primary bg-background resize-none"
+                    data-testid="textarea-mensagem"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={!nome || !servico}
+                  className="w-full rounded-none bg-primary text-primary-foreground hover:bg-foreground h-14 uppercase tracking-widest text-sm transition-all duration-300 group disabled:opacity-40"
+                  data-testid="button-submit-booking"
+                >
+                  {enviado ? (
+                    "WhatsApp aberto!"
+                  ) : (
+                    <>
+                      Marcar via WhatsApp
+                      <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            </motion.div>
           </div>
         </div>
       </section>
